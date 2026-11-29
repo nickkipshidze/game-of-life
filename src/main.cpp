@@ -140,25 +140,41 @@ int main(int, char *[]) {
                     break;
                 }
                 case SDL_EVENT_KEY_DOWN: {
-                    if (event.key.scancode == SDL_SCANCODE_ESCAPE)
-                        running = false;
-                    if (event.key.scancode == SDL_SCANCODE_V) {
-                        conf::vsync = !conf::vsync;
-                        SDL_SetRenderVSync(renderer, conf::vsync);
-                    }
-                    if (event.key.scancode == SDL_SCANCODE_SPACE)
-                        conf::simulation = !conf::simulation;
-                    if (event.key.scancode == SDL_SCANCODE_RETURN)
-                        world.step();
-                    if (event.key.scancode == SDL_SCANCODE_P)
-                        conf::rendering = !conf::rendering;
-                    if (event.key.scancode == SDL_SCANCODE_E)
-                        Brush::next(1);
-                    if (event.key.scancode == SDL_SCANCODE_Q)
-                        Brush::next(-1);
-                    if (event.key.scancode == SDL_SCANCODE_R) {
-                        GDraw::rotation += 1;
-                        GDraw::rotation %= 4;
+                    switch (event.key.scancode) {
+                        case SDL_SCANCODE_ESCAPE:
+                            running = false;
+                            break;
+                        case SDL_SCANCODE_V:
+                            conf::vsync = !conf::vsync;
+                            SDL_SetRenderVSync(renderer, conf::vsync);
+                            break;
+                        case SDL_SCANCODE_SPACE:
+                            conf::simulation = !conf::simulation;
+                            break;
+                        case SDL_SCANCODE_RETURN:
+                            world.step();
+                            break;
+                        case SDL_SCANCODE_P:
+                            conf::rendering = !conf::rendering;
+                            break;
+                        case SDL_SCANCODE_E:
+                            Brush::next(1);
+                            break;
+                        case SDL_SCANCODE_Q:
+                            Brush::next(-1);
+                            break;
+                        case SDL_SCANCODE_R:
+                            GDraw::rotation += 1;
+                            GDraw::rotation %= 4;
+                            break;
+                        case SDL_SCANCODE_UP:
+                            conf::steps += 1;
+                            break;
+                        case SDL_SCANCODE_DOWN:
+                            if (conf::steps > 0) conf::steps -= 1;
+                            break;
+                        default:
+                            break;
                     }
                     break;
                 }
@@ -213,6 +229,7 @@ int main(int, char *[]) {
             std::format("VSync (V) {}", conf::vsync),
             std::format("Render (P) {}", conf::rendering),
             std::format("Sim (Space/Enter) {}", conf::simulation),
+            std::format("Steps/frame {} ({})", conf::steps, conf::steps*(int)fps.avg),
             std::format("Selected [{}, {}]", mousePos.x, mousePos.y),
             std::format("Brush (Q/E/R) \"{}\"", Brush::getlabel())
         };
