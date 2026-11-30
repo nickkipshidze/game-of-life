@@ -173,6 +173,9 @@ int main(int, char *[]) {
                         case SDL_SCANCODE_DOWN:
                             if (conf::steps > 0) conf::steps -= 1;
                             break;
+                        case SDL_SCANCODE_C:
+                            world.clear(0, *world.front);
+                            break;
                         default:
                             break;
                     }
