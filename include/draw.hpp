@@ -22,6 +22,8 @@ namespace GDraw {
     void pentadecathlon(Life &world, int x, int y, Uint8 v=1);
     void galaxy(Life &world, int x, int y, Uint8 v=1);
     void glidergun(Life &world, int x, int y, Uint8 v=1);
+    void lwssgun(Life &world, int x, int y, Uint8 v=1);
+    void petternA(Life &world, int x, int y, Uint8 v=1);
 };
 
 namespace Brush {
