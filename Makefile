@@ -9,6 +9,7 @@ $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o ./build/$(TARGET) $(LDLIBS)
 
 run: $(TARGET)
+	mkdir -p ./build/
 	./build/$(TARGET)
 
 dist:
